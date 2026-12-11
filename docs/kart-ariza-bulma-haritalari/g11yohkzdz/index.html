@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- HUB DE ENTREGA DEL UPSELL 2 (Rita, 2026-11-25). Hub aparte, solo para quien compra el upsell: no toca el hub del producto principal.
+     Lo arma armar_hub_upsell2.py desde idiomas/<xx>/hub.<xx>.json + ui.<xx>.json (títulos) + paginas/textos/u2-<xx>.json (etiquetas) + textos/ de Pepa.
+     Copia de upsell1/plantillas/hub-upsell1.html, mismo estilo y paleta.
+     Sin OTO, sin contactos, noindex. Descarga primero en cada tarjeta (memoria/descarga-primero-en-el-hub.md).
+     El bloque marcado «bono» (comentarios de apertura y cierre) se repite una vez por bono. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Erişiminiz · Elektronik Kartlarda Arıza Bulmak İçin 120 Görsel Harita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root { --bg:#FAF8F5; --dark:#24282F; --alt:#F2F3F7; --ink:#222329; --soft:#686B71; --accent:#2A77BF; --accent-dark:#1F5C95; --gold:#F6CC73; --green:#20835A; --line:rgba(34,35,41,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3 { font-family:Montserrat,Inter,sans-serif; font-weight:600; line-height:1.22; margin:0; font-feature-settings:"locl" 0; } /* sin las formas búlgaras cursivas: igual que las tapas y los PDF */
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  .hero { background:var(--dark); color:#fff; text-align:center; padding:40px 0 72px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--green); padding:6px 14px; border-radius:99px; }
+  .hero h1 { font-size:clamp(22px,5vw,32px); margin:18px auto 12px; max-width:720px; }
+  .hero p { color:#D9DBE0; font-size:17px; margin:0 auto; max-width:600px; }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+  .stats span { border:1px solid rgba(246,204,115,.6); color:var(--gold); border-radius:99px; padding:6px 14px; font-weight:700; font-size:15px; }
+  .core { background:#fff; border:2px solid var(--accent); border-radius:18px; margin:-44px 0 36px; overflow:hidden; box-shadow:0 16px 36px rgba(0,0,0,.10); }
+  .core .tapa { background:var(--alt); }
+  .core .cuerpo { padding:20px 18px 22px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .core h2 { font-size:clamp(20px,4vw,26px); margin-bottom:8px; }
+  .core p { color:var(--soft); margin:0 0 16px; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 20px; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:18px; text-decoration:none; box-shadow:0 4px 0 var(--accent-dark); }
+  .btn:hover, .btn:focus-visible { background:var(--accent-dark); }
+  .abrir { display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:600; color:var(--accent); text-decoration:none; }
+  .meta { display:block; text-align:center; margin-top:6px; font-size:13px; color:var(--soft); }
+  .sec { margin:0 0 36px; }
+  .sec > h2 { font-size:clamp(20px,4vw,26px); margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+  .card img { border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.14); }
+  .card .n { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .card h3 { font-size:17px; margin:4px 0 6px; }
+  .card p { color:var(--soft); font-size:15px; margin:0; }
+  .card .acciones { grid-column:1 / -1; }
+  .card .btn { min-height:50px; font-size:17px; }
+  .pasos { list-style:none; counter-reset:p; margin:0; padding:0; display:grid; gap:10px; }
+  .pasos li { counter-increment:p; position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; }
+  .pasos li::before { content:counter(p); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .nota { background:var(--alt); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .nota h3 { font-size:17px; margin-bottom:6px; }
+  .nota p { margin:0; color:var(--soft); }
+  .nota .ver { display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--green); }
+  .proximo { background:var(--dark); color:#fff; border-radius:16px; padding:22px 18px; }
+  .proximo h2 { color:var(--gold); font-size:22px; margin-bottom:8px; }
+  .proximo p { margin:0; color:#E6E7EA; }
+  .pie { text-align:center; color:var(--soft); font-size:13px; padding:28px 0 40px; }
+  @media (min-width:700px) {
+    .core { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; }
+    .core .tapa { height:100%; display:flex; align-items:center; }
+    .core .cuerpo { padding:26px; }
+    .grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">✓ Satın alma onaylandı</span>
+    <h1>Elektronik Kartlarda Arıza Bulmak İçin 120 Görsel Harita</h1>
+    <p>Satın aldığınız her şey burada. İndirin, ekranda açın ya da çalışma tezgâhı için yazdırın.</p>
+    <div class="stats"><span>120 harita</span><span>6 modül</span><span>4 bonus</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="core">
+    <div class="tapa"><img src="img/core.webp" width="960" height="678" alt="Elektronik Kartlarda Arıza Bulmak İçin 120 Görsel Harita"></div>
+    <div class="cuerpo">
+      <span class="tag">Ana ürün</span>
+      <h2>Elektronik Kartlarda Arıza Bulmak İçin 120 Görsel Harita</h2>
+      <p>Her harita, tek sayfada bir belirtidir. Tezgâhta açarsınız, kartı bloklar halinde incelersiniz, işaretli noktalardan ölçersiniz ve tabloyla karşılaştırırsınız.</p>
+      <a class="btn" href="120-gorsel-harita-kart-ariza-bulma.pdf" download="120-gorsel-harita-kart-ariza-bulma.pdf">⬇ PDF&#x27;yi İndir</a>
+      <a class="abrir" href="120-gorsel-harita-kart-ariza-bulma.pdf" target="_blank" rel="noopener">Tarayıcıda aç →</a>
+      <span class="meta">PDF · 132 sayfa · 3,9 MB</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>4 Bonusunuz</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="img/bono-1.webp" width="96" height="136" alt="Bonus 1" loading="lazy">
+        <div>
+          <span class="n">Bonus 1</span>
+          <h3>Elektronik Kartlarda Fiziksel Arıza İşaretlerinin Görsel Atlası</h3>
+          <p>Birçok arıza ölçüm yapmadan önce gözle görülür. Bu atlas 19 fiziksel işareti toplar: nasıl tanınır, hangi parçayı ele verir ve doğrulamak için ne ölçülür.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-1-ariza-isaretleri-atlasi.pdf" download="bonus-1-ariza-isaretleri-atlasi.pdf">⬇ PDF&#x27;yi İndir</a>
+          <a class="abrir" href="bonus-1-ariza-isaretleri-atlasi.pdf" target="_blank" rel="noopener">Tarayıcıda aç →</a>
+          <span class="meta">PDF · 23 sayfa · 0,5 MB</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-2.webp" width="96" height="136" alt="Bonus 2" loading="lazy">
+        <div>
+          <span class="n">Bonus 2</span>
+          <h3>Elektronik Kart Teşhisinde Açıklamalı 30 Vaka</h3>
+          <p>Her sayfa, atölyeden gerçek bir arızası olan eksiksiz bir kart: ne yapıyordu, neye bakıldı, ne ölçüldü ve kusur neredeydi. Basitten zora doğru ilerler.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-2-30-teshis-vakasi.pdf" download="bonus-2-30-teshis-vakasi.pdf">⬇ PDF&#x27;yi İndir</a>
+          <a class="abrir" href="bonus-2-30-teshis-vakasi.pdf" target="_blank" rel="noopener">Tarayıcıda aç →</a>
+          <span class="meta">PDF · 33 sayfa · 0,7 MB</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-3.webp" width="96" height="136" alt="Bonus 3" loading="lazy">
+        <div>
+          <span class="n">Bonus 3</span>
+          <h3>Datasheet, Pin ve Test Noktaları İçin Hızlı Rehber</h3>
+          <p>Bu rehber şemayı okumak için değildir: her pinde hangi gerilimin beklendiğini ve gerçek kartta probları nereye dayayacağınızı bilmek içindir.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-3-datasheet-pin-ve-test-noktalari.pdf" download="bonus-3-datasheet-pin-ve-test-noktalari.pdf">⬇ PDF&#x27;yi İndir</a>
+          <a class="abrir" href="bonus-3-datasheet-pin-ve-test-noktalari.pdf" target="_blank" rel="noopener">Tarayıcıda aç →</a>
+          <span class="meta">PDF · 19 sayfa · 0,5 MB</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-4.webp" width="96" height="136" alt="Bonus 4" loading="lazy">
+        <div>
+          <span class="n">Bonus 4</span>
+          <h3>Kart Teşhisi İçin Güvenlik ve Hazırlık Kontrol Listesi</h3>
+          <p>Bir kartı açmadan önce ve her açılıştan önce ilgili sayfayı gözden geçirin. Böylece asıl arızayı kaybetmez, yeni bir arıza eklemezsiniz.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-4-teshis-guvenlik-kontrol-listesi.pdf" download="bonus-4-teshis-guvenlik-kontrol-listesi.pdf">⬇ PDF&#x27;yi İndir</a>
+          <a class="abrir" href="bonus-4-teshis-guvenlik-kontrol-listesi.pdf" target="_blank" rel="noopener">Tarayıcıda aç →</a>
+          <span class="meta">PDF · 13 sayfa · 0,4 MB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Nereden başlamalı</h2>
+    <ol class="pasos">
+      <li>5 PDF&#x27;yi de indirin ve telefonunuza ya da bilgisayarınıza kaydedin.</li>
+      <li>Daha önce hiç bir kartı teşhis etmediyseniz, Modül 1&#x27;in tamamını okuyun: diğer tüm haritaların kullandığı yöntem orada.</li>
+      <li>Cihazın ne yaptığını biliyorsanız, belirtiyi dizinde arayın: çalışmıyor (Modül 2), anahtarlamalı kaynak (Modül 3), çalışıyor ama işlev görmüyor (Modül 4), eyleme geçmeyen bir çıkış (Modül 5) ya da gelip giden bir arıza (Modül 6).</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="nota"><h3>Bu bağlantıyı kaydedin</h3><p>Bu sayfa, materyale istediğiniz zaman erişmenizi sağlar.</p></div>
+  </section>
+
+  <section class="proximo">
+    <h2>Sonraki adım</h2>
+    <p>Yöntemi artık biliyorsunuz. Sonraki adım onu kullanmak: elinizde duran bir kart seçin, harita 1&#x27;den başlayın ve belirtinin yolunu adım atlamadan izleyin.</p>
+  </section>
+</main>
+<footer class="pie">©️ Tüm hakları saklıdır.</footer>
+</body>
+</html>
